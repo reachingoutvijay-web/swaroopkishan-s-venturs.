@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vijay Satya Prakash, Chief of Staff, Founder's Office Executive, and AI-Driven Operations Leader building the systems behind India's fastest-scaling startups.">
+<title>Vijay Satya Prakash · Chief of Staff · Founder's Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ──────────────────────────────────────────────────────
+   TOKENS
+────────────────────────────────────────────────────── */
+:root{
+  --bg:#09090E;
+  --bg1:#0D0D14;
+  --bg2:#111119;
+  --card:rgba(255,255,255,0.04);
+  --card-h:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.07);
+  --border-h:rgba(255,255,255,0.13);
+  --border-acc:rgba(196,149,106,0.35);
+  --t1:#FFFFFF;
+  --t2:#E5E7EB;
+  --t3:#9CA3AF;
+  --t4:#6B7280;
+  --acc:#C4956A;
+  --acc2:#D4AA7A;
+  --acc3:#A07850;
+  --grad:linear-gradient(135deg,#A07850 0%,#D4AA7A 100%);
+  --grad-t:linear-gradient(135deg,#EDD5B0 0%,#D4AA7A 50%,#C4956A 100%);
+  --font-d:'Plus Jakarta Sans',sans-serif;
+  --font-b:'Inter',sans-serif;
+  --ease:cubic-bezier(.22,.68,0,1.2);
+  --ease-s:cubic-bezier(.25,.46,.45,.94);
+  --r:16px;
+  --max:1200px;
+  --px:clamp(1.5rem,5vw,3.5rem);
+}
+
+/* ──────────────────────────────────────────────────────
+   RESET
+────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--t2);font-family:var(--font-b);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--acc3);border-radius:2px}
+@media (min-width:1024px){body{cursor:none}a,button,[role=button]{cursor:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ──────────────────────────────────────────────────────
+   LOADER
+────────────────────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#loader.exit{opacity:0;visibility:hidden}
+.ldr-logo{
+  font-family:var(--font-d);font-weight:800;font-size:2.5rem;letter-spacing:.35em;
+  background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:ldPulse 1.4s ease-in-out infinite;
+}
+.ldr-bar{width:180px;height:2px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
+.ldr-fill{height:100%;background:var(--grad);border-radius:99px;animation:ldFill 1.5s ease forwards}
+@keyframes ldFill{from{width:0}to{width:100%}}
+@keyframes ldPulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ──────────────────────────────────────────────────────
+   CURSOR
+────────────────────────────────────────────────────── */
+.cur-dot,.cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+.cur-dot{width:6px;height:6px;background:#fff;transition:width .2s,height .2s,background .2s,opacity .3s}
+.cur-ring{
+  width:34px;height:34px;
+  border:1.5px solid rgba(139,92,246,.7);
+  background:transparent;
+  transition:width .25s var(--ease),height .25s var(--ease),border-color .25s,background .25s,opacity .3s;
+}
+.cur-dot.hover{width:10px;height:10px;background:var(--acc)}
+.cur-ring.hover{width:56px;height:56px;border-color:var(--acc);background:rgba(196,149,106,.06)}
+.cur-dot.click{width:4px;height:4px}
+.cur-ring.click{width:28px;height:28px}
+@media(max-width:1023px){.cur-dot,.cur-ring{display:none}}
+
+/* ──────────────────────────────────────────────────────
+   SCROLL PROGRESS
+────────────────────────────────────────────────────── */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:9997;width:0%;transition:width .08s linear}
+
+/* ──────────────────────────────────────────────────────
+   NAVIGATION
+────────────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:68px;display:flex;align-items:center;
+  padding:0 var(--px);
+  border-bottom:1px solid transparent;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+}
+#nav.scrolled{
+  background:rgba(9,9,14,.88);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-color:var(--border);
+}
+.nav-in{max-width:var(--max);width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{
+  font-family:var(--font-d);font-weight:800;font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;
+  background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);transition:color .2s}
+.nav-links a:hover{color:var(--t1)}
+.nav-hire{
+  padding:.5rem 1.25rem;border-radius:8px;border:1px solid var(--border-acc);
+  font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--acc2);background:rgba(139,92,246,.08);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.nav-hire:hover{background:rgba(139,92,246,.18);border-color:var(--acc2);color:#fff}
+.nav-ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-ham span{display:block;width:22px;height:1.5px;background:var(--t3);border-radius:2px;transition:.3s}
+.nav-ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-ham.open span:nth-child(2){opacity:0}
+.nav-ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* Mobile menu */
+#mob-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;z-index:490;
+  background:rgba(9,9,14,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  padding:2rem var(--px) 2.5rem;
+  flex-direction:column;gap:1.5rem;
+}
+#mob-menu.open{display:flex}
+#mob-menu a{font-size:.9rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);padding:.5rem 0;border-bottom:1px solid var(--border)}
+#mob-menu a:last-child{border-bottom:0;color:var(--acc2);margin-top:.5rem}
+
+/* ──────────────────────────────────────────────────────
+   HERO
+────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:calc(68px + 4rem) var(--px) 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+.blob.b1{width:700px;height:700px;background:rgba(160,120,80,.13);top:-200px;left:-150px;animation:bl1 24s ease-in-out infinite}
+.blob.b2{width:600px;height:600px;background:rgba(212,170,122,.09);top:100px;right:-150px;animation:bl2 30s ease-in-out infinite}
+.blob.b3{width:450px;height:450px;background:rgba(196,149,106,.07);bottom:-80px;left:25%;animation:bl3 20s ease-in-out infinite}
+.blob.b4{width:320px;height:320px;background:rgba(237,213,176,.05);top:40%;left:50%;animation:bl4 26s ease-in-out infinite}
+@keyframes bl1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.06)}66%{transform:translate(-25px,50px) scale(.94)}}
+@keyframes bl2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-35px,30px) scale(.95)}66%{transform:translate(20px,-40px) scale(1.07)}}
+@keyframes bl3{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,20px) scale(1.1)}}
+@keyframes bl4{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-25px,-35px) scale(.88)}80%{transform:translate(18px,25px) scale(1.12)}}
+
+/* Dot grid overlay */
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 30%,transparent 100%);
+}
+
+.hero-in{position:relative;z-index:1;max-width:var(--max);width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:5rem;align-items:center}
+
+/* Left content */
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.4rem 1rem;border-radius:999px;
+  background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.25);
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);
+  margin-bottom:2rem;
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;
+}
+.hero-tag.in{opacity:1;transform:none}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--acc2);animation:tdPulse 2s infinite}
+@keyframes tdPulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero-name{
+  font-family:var(--font-d);font-weight:800;
+  font-size:clamp(3rem,7vw,5.8rem);
+  line-height:1.0;letter-spacing:-.03em;
+  color:var(--t1);margin-bottom:1.25rem;
+}
+.hero-name .word{
+  display:inline-block;margin-right:.25em;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.hero-name .word.in{opacity:1;transform:none}
+
+.hero-role-wrap{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem;
+  font-family:var(--font-d);font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:600;
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;
+}
+.hero-role-wrap.in{opacity:1;transform:none}
+.hero-role-prefix{color:var(--t4);font-weight:400}
+#role-text{
+  background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  transition:opacity .4s ease,transform .4s ease;
+}
+
+.hero-desc{
+  font-size:clamp(.95rem,1.4vw,1.1rem);font-weight:300;color:var(--t3);
+  max-width:520px;line-height:1.85;margin-bottom:2.5rem;
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease .1s;
+}
+.hero-desc.in{opacity:1;transform:none}
+
+.hero-ctas{
+  display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease .2s;
+}
+.hero-ctas.in{opacity:1;transform:none}
+.btn-prim{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 2rem;border-radius:10px;
+  background:var(--grad);color:#fff;
+  font-family:var(--font-d);font-size:.85rem;font-weight:700;letter-spacing:.04em;
+  transition:transform .25s var(--ease),box-shadow .25s;
+  box-shadow:0 0 0 0 rgba(139,92,246,0);
+}
+.btn-prim:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.75rem;border-radius:10px;
+  border:1px solid var(--border-h);color:var(--t2);
+  font-family:var(--font-d);font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  background:var(--card);
+  transition:border-color .2s,background .2s,color .2s,transform .25s var(--ease);
+}
+.btn-ghost:hover{border-color:var(--border-acc);background:rgba(139,92,246,.08);color:#fff;transform:translateY(-2px)}
+
+/* Right visual */
+.hero-vis{
+  position:relative;height:480px;
+  opacity:0;transform:translateY(24px) scale(.97);transition:opacity .8s ease .3s,transform .8s ease .3s;
+}
+.hero-vis.in{opacity:1;transform:none}
+.hmc{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:290px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border-h);
+  border-radius:18px;
+  padding:1.5rem;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(196,149,106,.15);
+  animation:floatMain 6s ease-in-out infinite;
+}
+@keyframes floatMain{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-10px)}}
+.hmc-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.25rem .7rem;border-radius:999px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4ADE80;
+  margin-bottom:1rem;
+}
+.hmc-live-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:tdPulse 2s infinite}
+.hmc-company{font-size:.78rem;color:var(--t3);margin-bottom:.35rem}
+.hmc-role{font-family:var(--font-d);font-size:1.3rem;font-weight:700;color:var(--t1);margin-bottom:.75rem}
+.hmc-bar-label{font-size:.7rem;color:var(--t4);display:flex;justify-content:space-between;margin-bottom:.3rem}
+.hmc-bar{height:4px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:.5rem}
+.hmc-bar-fill{height:100%;background:var(--grad);border-radius:99px;width:0;transition:width 1.5s ease 2.5s}
+.hmc-bar-fill.loaded{width:82%}
+.hmc-bar-fill.loaded2{width:94%}
+.hmc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.hmc-foot span{font-size:.7rem;color:var(--t4)}
+.hmc-foot .status-live{
+  font-size:.65rem;font-weight:700;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(196,149,106,.1);padding:.2rem .55rem;border-radius:999px;
+}
+
+/* Floating stat mini-cards */
+.hsc{
+  position:absolute;
+  background:rgba(255,255,255,.06);border:1px solid var(--border-h);
+  border-radius:12px;padding:.85rem 1.1rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3);min-width:130px;
+  animation:floatA 5s ease-in-out infinite;
+}
+.hsc.f2{animation:floatB 6.5s ease-in-out infinite;animation-delay:.8s}
+.hsc.f3{animation:floatC 5.5s ease-in-out infinite;animation-delay:1.5s}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floatC{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hsc.f1{top:10px;right:-20px}
+.hsc.f2{bottom:30px;left:-25px}
+.hsc.f3{bottom:80px;right:-30px}
+.hsc-num{font-family:var(--font-d);font-size:1.5rem;font-weight:800;background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hsc-lab{font-size:.65rem;font-weight:500;color:var(--t4);margin-top:.25rem;line-height:1.3}
+
+/* ──────────────────────────────────────────────────────
+   SCROLL REVEAL
+────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}
+.reveal[data-d="2"]{transition-delay:.2s}
+.reveal[data-d="3"]{transition-delay:.3s}
+.reveal[data-d="4"]{transition-delay:.4s}
+.reveal[data-d="5"]{transition-delay:.5s}
+
+/* ──────────────────────────────────────────────────────
+   SECTION COMMONS
+────────────────────────────────────────────────────── */
+.sec{padding:clamp(5rem,9vw,9rem) var(--px)}
+.sec-in{max-width:var(--max);margin:0 auto}
+.sec-alt{background:var(--bg1)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-b);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acc);margin-bottom:1.25rem;
+}
+.eyebrow::after{content:'';width:30px;height:1px;background:rgba(196,149,106,.4)}
+
+.sh{font-family:var(--font-d);font-weight:800;font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--t1);margin-bottom:1rem}
+.sd{font-size:.97rem;font-weight:300;color:var(--t3);line-height:1.8;max-width:560px;margin-bottom:3.5rem}
+
+/* Card base */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2rem;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.card:hover{border-color:var(--border-h);background:var(--card-h);transform:translateY(-3px)}
+.card.glow:hover{border-color:var(--border-acc);box-shadow:0 0 30px rgba(196,149,106,.1)}
+
+/* ──────────────────────────────────────────────────────
+   ABOUT
+────────────────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-quote{
+  margin-top:2.5rem;padding:1.75rem 2rem;
+  background:rgba(196,149,106,.07);border:1px solid rgba(196,149,106,.2);border-radius:12px;border-left:3px solid var(--acc);
+}
+.about-quote p{font-family:var(--font-d);font-style:italic;font-size:1.15rem;font-weight:400;color:var(--t1);line-height:1.65}
+.about-body p{font-size:.95rem;font-weight:300;color:var(--t3);line-height:1.85;margin-bottom:1.1rem}
+
+.skills-label{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:1.1rem}
+.skill-item{
+  display:flex;align-items:center;gap:.9rem;padding:.85rem 1.1rem;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;
+  transition:border-color .2s,background .2s;
+}
+.skill-item:hover{border-color:var(--border-acc);background:var(--card-h)}
+.sk-dot{width:5px;height:5px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.sk-txt{font-size:.84rem;font-weight:400;color:var(--t3)}
+
+.stat-2x2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem}
+.stat-box{
+  padding:1.25rem 1.3rem;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  transition:border-color .25s;
+}
+.stat-box:hover{border-color:var(--border-acc)}
+.stat-n{font-family:var(--font-d);font-size:2rem;font-weight:800;background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.3rem}
+.stat-l{font-size:.73rem;font-weight:300;color:var(--t4);line-height:1.4}
+
+/* ──────────────────────────────────────────────────────
+   EXPERIENCE TIMELINE
+────────────────────────────────────────────────────── */
+.tl-wrap{position:relative}
+.tl-wrap::before{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,rgba(139,92,246,.7) 0%,rgba(196,149,106,.15) 100%);
+}
+.tl-item{display:grid;grid-template-columns:1fr 44px 1fr;align-items:start;margin-bottom:5rem;position:relative}
+.tl-empty{}
+.tl-center{display:flex;justify-content:center;padding-top:1.25rem;position:relative;z-index:1}
+.tl-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--acc);flex-shrink:0;
+  box-shadow:0 0 0 4px var(--bg),0 0 0 7px rgba(196,149,106,.25),0 0 20px rgba(196,149,106,.4);
+}
+.tl-right .tl-content{padding-left:2.5rem}
+.tl-left .tl-content{padding-right:2.5rem;text-align:right}
+.tl-company{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);
+  background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.2);border-radius:999px;
+  padding:.25rem .75rem;margin-bottom:.9rem;
+}
+.tl-role{font-family:var(--font-d);font-size:1.5rem;font-weight:700;color:var(--t1);line-height:1.2;margin-bottom:.5rem}
+.tl-period{font-size:.75rem;font-weight:500;color:var(--t4);letter-spacing:.04em;margin-bottom:1rem}
+.tl-loc{font-size:.75rem;color:var(--t4);margin-bottom:1rem}
+.tl-badge{display:inline-block;padding:.2rem .55rem;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tl-badge.live{color:#4ADE80;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)}
+.tl-badge.exit{color:#F59E0B;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)}
+.tl-summary{font-size:.88rem;font-weight:300;color:var(--t3);line-height:1.8;margin-bottom:1.25rem;margin-top:.75rem}
+.tl-bullets{display:flex;flex-direction:column;gap:.5rem}
+.tl-bullet{display:flex;gap:.65rem;font-size:.82rem;font-weight:300;color:var(--t3);line-height:1.65}
+.tl-bullet::before{content:'→';color:var(--acc);flex-shrink:0;margin-top:.04em}
+.tl-left .tl-bullet{flex-direction:row-reverse}
+.tl-left .tl-bullet::before{content:'←'}
+
+/* ──────────────────────────────────────────────────────
+   WORK BENTO
+────────────────────────────────────────────────────── */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.bc1{grid-column:span 7}
+.bc2{grid-column:span 5}
+.bc3{grid-column:span 5}
+.bc4{grid-column:span 7}
+.bento-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:2rem;position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s,transform .35s var(--ease),box-shadow .3s;
+}
+.bento-card:hover{border-color:var(--border-acc);background:var(--card-h);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(196,149,106,.15)}
+.bento-card::after{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(196,149,106,.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.bento-card:hover::after{opacity:1}
+.bc-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acc);background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.2);
+  border-radius:999px;padding:.2rem .65rem;margin-bottom:1.25rem;
+}
+.bc-title{font-family:var(--font-d);font-size:1.4rem;font-weight:700;color:var(--t1);line-height:1.25;margin-bottom:.6rem}
+.bc-desc{font-size:.85rem;font-weight:300;color:var(--t3);line-height:1.75;margin-bottom:1.25rem}
+.bc-metrics{display:flex;gap:.75rem;flex-wrap:wrap}
+.metric-pill{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.3rem .8rem;border-radius:999px;
+  font-size:.72rem;font-weight:600;color:var(--acc2);
+  background:rgba(212,170,122,.1);border:1px solid rgba(212,170,122,.2);
+}
+.bc-large .bc-title{font-size:1.8rem}
+.bc-large .bc-desc{font-size:.92rem}
+
+/* ──────────────────────────────────────────────────────
+   SKILLS GRID
+────────────────────────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.75rem 1.5rem;
+  transition:border-color .25s,background .25s,transform .3s var(--ease);
+}
+.skill-card:hover{border-color:var(--border-acc);background:var(--card-h);transform:translateY(-4px)}
+.sc-icon{font-size:1.75rem;margin-bottom:1rem}
+.sc-cat{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--t1);margin-bottom:.75rem}
+.sc-items{display:flex;flex-direction:column;gap:.35rem}
+.sc-item{font-size:.78rem;font-weight:300;color:var(--t4);line-height:1.4;padding-left:.85rem;position:relative}
+.sc-item::before{content:'·';position:absolute;left:0;color:var(--acc)}
+
+/* ──────────────────────────────────────────────────────
+   ACHIEVEMENTS
+────────────────────────────────────────────────────── */
+.achievements{
+  padding:clamp(5rem,9vw,9rem) var(--px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(160,120,80,.12) 0%,transparent 60%),var(--bg1);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.ach-in{max-width:var(--max);margin:0 auto}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.ach-card{text-align:center;padding:2.5rem 1.5rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:18px;transition:border-color .25s,transform .3s var(--ease)}
+.ach-card:hover{border-color:var(--border-acc);transform:translateY(-4px)}
+.ach-num{
+  font-family:var(--font-d);font-size:clamp(3rem,5vw,4rem);font-weight:800;
+  background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:.75rem;
+}
+.ach-label{font-size:.88rem;font-weight:400;color:var(--t3);line-height:1.5}
+.ach-sub{font-size:.75rem;font-weight:300;color:var(--t4);margin-top:.25rem}
+
+/* ──────────────────────────────────────────────────────
+   FOUNDER OUTCOMES (replaces testimonials)
+────────────────────────────────────────────────────── */
+.outcomes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.oc-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:2.25rem 2rem;
+  transition:border-color .3s,background .3s,transform .3s var(--ease);
+  position:relative;overflow:hidden;
+}
+.oc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad);border-radius:18px 18px 0 0;
+  transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+}
+.oc-card:hover::before{transform:scaleX(1)}
+.oc-card:hover{border-color:var(--border-h);background:var(--card-h);transform:translateY(-4px)}
+.oc-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(139,92,246,.12);border:1px solid rgba(196,149,106,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.5rem;
+}
+.oc-title{font-family:var(--font-d);font-size:1.2rem;font-weight:700;color:var(--t1);margin-bottom:.75rem}
+.oc-desc{font-size:.86rem;font-weight:300;color:var(--t3);line-height:1.75}
+
+/* ──────────────────────────────────────────────────────
+   WRITING
+────────────────────────────────────────────────────── */
+.writing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.wr-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;
+  transition:border-color .3s,background .3s,transform .3s var(--ease),box-shadow .3s;
+}
+.wr-card:hover{border-color:var(--border-acc);background:var(--card-h);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.wr-num{font-family:var(--font-b);font-size:.63rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:1.5rem}
+.wr-title{font-family:var(--font-d);font-style:italic;font-size:1.35rem;font-weight:600;color:var(--t1);line-height:1.35}
+.wr-sub{font-family:var(--font-b);font-style:normal;font-size:.8rem;color:var(--t3);display:block;margin-top:.4rem}
+.wr-pill{display:inline-block;margin-top:1.25rem;padding:.25rem .75rem;border-radius:999px;font-size:.68rem;font-weight:600;color:var(--acc2);background:rgba(212,170,122,.1);border:1px solid rgba(212,170,122,.2)}
+
+/* ──────────────────────────────────────────────────────
+   CONTACT
+────────────────────────────────────────────────────── */
+#contact{
+  padding:clamp(5rem,9vw,9rem) var(--px);
+  background:radial-gradient(ellipse at 50% 0%,rgba(160,120,80,.1) 0%,transparent 55%),
+             radial-gradient(ellipse at 80% 100%,rgba(168,85,247,.07) 0%,transparent 50%);
+  text-align:center;border-top:1px solid var(--border);
+}
+.contact-in{max-width:700px;margin:0 auto}
+.contact-cta-link{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-d);font-size:1.05rem;font-weight:700;
+  color:var(--acc2);border-bottom:1px solid rgba(168,85,247,.35);
+  padding-bottom:.2rem;
+  transition:color .2s,border-color .2s;
+}
+.contact-cta-link:hover{color:#fff;border-color:#fff}
+.contact-row{display:flex;justify-content:center;gap:2rem;margin-top:2.25rem;flex-wrap:wrap}
+.contact-row a{font-size:.85rem;font-weight:300;color:var(--t4);transition:color .2s}
+.contact-row a:hover{color:var(--t2)}
+
+/* ──────────────────────────────────────────────────────
+   FOOTER
+────────────────────────────────────────────────────── */
+footer{padding:2rem var(--px);border-top:1px solid var(--border)}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.74rem;font-weight:300;color:var(--t4)}
+.foot-links{display:flex;gap:1.75rem}
+.foot-links a{font-size:.74rem;font-weight:300;color:var(--t4);transition:color .2s}
+.foot-links a:hover{color:var(--t3)}
+
+/* ──────────────────────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:3rem}
+  .hero-vis{display:none}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .tl-wrap::before{left:20px;transform:none}
+  .tl-item{grid-template-columns:44px 1fr;grid-template-rows:auto}
+  .tl-empty{display:none}
+  .tl-center{grid-column:1;padding-top:1.25rem}
+  .tl-content{grid-column:2!important;padding-left:2rem!important;padding-right:0!important;text-align:left!important}
+  .tl-left .tl-bullet,.tl-right .tl-bullet{flex-direction:row}
+  .tl-left .tl-bullet::before{content:'→'}
+  .bento{grid-template-columns:1fr 1fr}
+  .bc1,.bc2,.bc3,.bc4{grid-column:span 1}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .ach-grid{grid-template-columns:repeat(2,1fr)}
+  .outcomes-grid{grid-template-columns:1fr 1fr}
+  .writing-grid{grid-template-columns:1fr}
+  .nav-links,.nav-hire{display:none}
+  .nav-ham{display:flex}
+}
+@media(max-width:640px){
+  .bento{grid-template-columns:1fr}
+  .bc1,.bc2,.bc3,.bc4{grid-column:span 1}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .outcomes-grid{grid-template-columns:1fr}
+  .stat-2x2{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .hero-name{letter-spacing:-.02em}
+}
+
+/* ── SWAROOP BANNER ─────────────────────────────────── */
+.sk-banner{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.5rem 1.1rem;border-radius:10px;margin-bottom:2rem;
+  background:rgba(168,85,247,.08);border:1px solid rgba(212,170,122,.25);
+  font-size:.8rem;font-weight:400;color:var(--t3);line-height:1.4;
+  max-width:520px;
+}
+.sk-banner strong{color:var(--acc2);font-weight:700}
+.sk-banner-icon{font-size:1rem;flex-shrink:0}
+
+/* ── ROLE FIT ─────────────────────────────────────────── */
+#rolefit{
+  padding:clamp(5rem,9vw,9rem) var(--px);
+  background:linear-gradient(135deg,rgba(160,120,80,.07) 0%,rgba(9,9,14,0) 50%),var(--bg2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.rf-header{max-width:var(--max);margin:0 auto 3.5rem}
+.rf-tag{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.35rem .9rem;border-radius:999px;margin-bottom:1.5rem;
+  background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.3);
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);
+}
+.rf-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;
+}
+.rf-card{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+  transition:border-color .25s,transform .3s var(--ease);
+}
+.rf-card:hover{border-color:var(--border-acc);transform:translateY(-3px)}
+.rf-req{
+  padding:1.4rem 1.5rem;
+  border-right:1px solid var(--border);
+}
+.rf-req-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.45rem}
+.rf-req-text{font-size:.85rem;font-weight:500;color:var(--t2);line-height:1.4}
+.rf-proof{
+  padding:1.4rem 1.5rem;
+  background:rgba(196,149,106,.04);
+}
+.rf-proof-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t4);margin-bottom:.45rem}
+.rf-proof-text{font-size:.83rem;font-weight:400;color:var(--t3);line-height:1.55}
+.rf-check{color:#4ADE80;font-size:.9rem;margin-right:.35rem}
+.rf-summary{
+  max-width:var(--max);margin:3rem auto 0;
+  padding:2rem 2.5rem;
+  background:rgba(196,149,106,.07);border:1px solid rgba(196,149,106,.2);border-radius:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
+.rf-summary-text{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:var(--t1);line-height:1.5;max-width:560px}
+.rf-summary-text span{background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rf-cta{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.65rem;border-radius:10px;
+  background:var(--grad);color:#fff;
+  font-family:var(--font-d);font-size:.82rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  transition:transform .25s var(--ease),box-shadow .25s;flex-shrink:0;
+}
+.rf-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,92,246,.35)}
+@media(max-width:900px){
+  .rf-grid{grid-template-columns:1fr}
+  .rf-card{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .rf-req{border-right:0;border-bottom:1px solid var(--border)}
+  .rf-summary{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER ────────────────────────────────────────── -->
+<div id="loader">
+  <div class="ldr-logo">VSP</div>
+  <div class="ldr-bar"><div class="ldr-fill"></div></div>
+</div>
+
+<!-- CURSOR ────────────────────────────────────────── -->
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- SCROLL PROGRESS ───────────────────────────────── -->
+<div id="prog"></div>
+
+<!-- NAVIGATION ────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#hero" class="nav-logo">VSP</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#rolefit">Role Fit</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:reachingoutvijay@gmail.com" class="nav-hire">Open to Work</a>
+    <button class="nav-ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mob-menu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#rolefit" class="mob-link">Role Fit 🎯</a>
+  <a href="#experience" class="mob-link">Experience</a>
+  <a href="#work" class="mob-link">Work</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#contact" class="mob-link">Open to Work →</a>
+</div>
+
+<!-- HERO ──────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+  </div>
+  <div class="hero-dots"></div>
+  <div class="hero-in">
+    <!-- Left -->
+    <div>
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Chief of Staff · Founder's Office · Bengaluru
+      </div>
+      <div class="sk-banner">
+        <span class="sk-banner-icon">🎯</span>
+        Crafted for <strong>Swaroop Kishan's Founder's Office</strong>: Strategic Initiatives &amp; Partnerships
+      </div>
+      <h1 class="hero-name">
+        <span class="word">Vijay</span>
+        <span class="word">Satya</span>
+        <span class="word">Prakash</span>
+      </h1>
+      <div class="hero-role-wrap">
+        <span class="hero-role-prefix">Currently:</span>
+        <span id="role-text">Chief of Staff</span>
+      </div>
+      <p class="hero-desc">
+        The operational right hand founders trust with their most critical systems. I build the dashboards, pipelines, and processes that turn ambitious strategy into executed reality.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-prim magnetic">See My Work ↓</a>
+        <a href="mailto:reachingoutvijay@gmail.com" class="btn-ghost magnetic">Let's Talk →</a>
+      </div>
+    </div>
+    <!-- Right visual -->
+    <div class="hero-vis" id="heroVis">
+      <div class="hmc">
+        <div class="hmc-badge"><span class="hmc-live-dot"></span> Live Role</div>
+        <div class="hmc-company">Collectedge (Credfix)</div>
+        <div class="hmc-role">Chief of Staff</div>
+        <div class="hmc-bar-label"><span>Revenue Pipeline</span><span>82%</span></div>
+        <div class="hmc-bar"><div class="hmc-bar-fill" id="bar1"></div></div>
+        <div class="hmc-bar-label"><span>OKR Completion</span><span>94%</span></div>
+        <div class="hmc-bar"><div class="hmc-bar-fill hmc-bar-fill2" id="bar2"></div></div>
+        <div class="hmc-foot">
+          <span>Mar 2026 → Present</span>
+          <span class="status-live">Active</span>
+        </div>
+      </div>
+      <div class="hsc f1">
+        <div class="hsc-num">2+</div>
+        <div class="hsc-lab">Years in Founder's Office</div>
+      </div>
+      <div class="hsc f2">
+        <div class="hsc-num">40%</div>
+        <div class="hsc-lab">User Growth<br>Rentify Y1</div>
+      </div>
+      <div class="hsc f3">
+        <div class="hsc-num">50%</div>
+        <div class="hsc-lab">Enrollment Lift<br>at Nyeras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ─────────────────────────────────────────── -->
+<section id="about" class="sec sec-alt">
+  <div class="sec-in">
+    <div class="about-grid">
+      <!-- Left -->
+      <div class="reveal">
+        <div class="eyebrow">About</div>
+        <h2 class="sh">Two years running<br>the engine room.</h2>
+        <div class="about-body">
+          <p>I've spent the last two years inside high-velocity startups as the operational right hand to founders, building the systems, dashboards, and cross-team alignment that separate chaotic growth from intentional scale.</p>
+          <p>Before that, I co-founded Rentify, a peer-to-peer rental marketplace I grew from zero, hitting a 40% user-base increase in year one. That founder mindset of spotting gaps, shipping fast, and iterating is the lens I bring to every engagement.</p>
+          <p>I'm also a published author with three works, a discipline that sharpens the same muscle that good operations requires: seeing complexity clearly and communicating it simply.</p>
+        </div>
+        <div class="about-quote">
+          <p>"I connect big ideas with real-world action. My best work is turning complex problems into simple systems that actually work at scale."</p>
+        </div>
+      </div>
+      <!-- Right -->
+      <div class="reveal" data-d="2">
+        <div class="skills-label">Core Competencies</div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">Founder's Office &amp; Chief of Staff Operations</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">Cross-Functional Coordination &amp; Alignment</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">Operational Dashboards &amp; Real-Time Reporting</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">Revenue Pipeline &amp; CRM Management</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">SOP &amp; Process Design from Scratch</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">AI Tools &amp; Workflow Automation</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">Strategic Planning &amp; KPI Architecture</span></div>
+        <div class="skill-item"><div class="sk-dot"></div><span class="sk-txt">High-Velocity Startup Execution</span></div>
+        <div class="stat-2x2">
+          <div class="stat-box"><div class="stat-n">2+</div><div class="stat-l">Years, Founder's Office</div></div>
+          <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Startups Scaled</div></div>
+          <div class="stat-box"><div class="stat-n">40%</div><div class="stat-l">User Growth, Rentify</div></div>
+          <div class="stat-box"><div class="stat-n">50%</div><div class="stat-l">Enrollment Lift, Nyeras</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ROLE FIT ─────────────────────────────────────────── -->
+<section id="rolefit">
+  <div class="rf-header reveal">
+    <div class="rf-tag">🎯 Built for this specific opening</div>
+    <h2 class="sh" style="font-size:clamp(2rem,4vw,3.2rem);max-width:700px">This portfolio was built for<br><span style="background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Swaroop Kishan's Founder's Office.</span></h2>
+    <p class="sd" style="max-width:680px;margin-bottom:0">Every role, project, and result below maps directly to what the Founder's Office: Strategic Initiatives &amp; Partnerships role requires. Here's the match.</p>
+  </div>
+
+  <div class="rf-grid">
+
+    <div class="rf-card reveal">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">Strategic Projects &amp; Execution across multiple ventures</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>Translated business objectives into KPIs and execution roadmaps at Collectedge, across growth, partnerships, and operations simultaneously.</div>
+      </div>
+    </div>
+
+    <div class="rf-card reveal" data-d="2">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">Partnerships &amp; Stakeholder Management</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>Managed vendors, clients, investors, and partner relationships at Nyeras Edu-Tech · maintaining confidentiality and professional standards throughout.</div>
+      </div>
+    </div>
+
+    <div class="rf-card reveal">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">Direct Founder's Office support: briefs, reports, follow-ups</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>2+ years as operational right hand to founders · managing priorities, documentation, reporting, and ensuring consistent execution on all commitments.</div>
+      </div>
+    </div>
+
+    <div class="rf-card reveal" data-d="2">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">Business Operations: dashboards, trackers, bottleneck resolution</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>Built live dashboards, SOPs, and operational tracking systems from scratch at 3 startups · including a real-time revenue pipeline at Collectedge.</div>
+      </div>
+    </div>
+
+    <div class="rf-card reveal">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">AI productivity tools + Google Workspace proficiency</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>Actively integrates AI tools (ChatGPT, Claude, Gemini) and Google Workspace into daily workflows · specifically for automation, reporting, and operational efficiency.</div>
+      </div>
+    </div>
+
+    <div class="rf-card reveal" data-d="2">
+      <div class="rf-req">
+        <div class="rf-req-label">JD Requires</div>
+        <div class="rf-req-text">Startup experience + Community Building (bonus)</div>
+      </div>
+      <div class="rf-proof">
+        <div class="rf-proof-label">Vijay's Proof</div>
+        <div class="rf-proof-text"><span class="rf-check">✓</span>Co-founded Rentify (2021 to 23), Vice President of GUSAC at GITAM (science &amp; tech community of 500+), and External Relations Coordinator · community is native to how he works.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rf-summary reveal">
+    <div class="rf-summary-text">Ready to execute from day one. <span>Inside Swaroop Kishan's Founder's Office.</span></div>
+    <a href="mailto:reachingoutvijay@gmail.com" class="rf-cta">Let's connect →</a>
+  </div>
+
+</section>
+
+<!-- EXPERIENCE ────────────────────────────────────── -->
+<section id="experience" class="sec">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="eyebrow">Career Journey</div>
+      <h2 class="sh">Four engagements.<br>One compounding story.</h2>
+      <p class="sd">From co-founding to chief of staff, each role adding a layer to how I build, operate, and execute.</p>
+    </div>
+
+    <div class="tl-wrap">
+
+      <!-- 1: Collectedge RIGHT -->
+      <div class="tl-item tl-right reveal">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-company">Collectedge (Credfix)</div>
+          <div style="margin-bottom:.5rem"><span class="tl-badge live">● Current</span></div>
+          <div class="tl-role">Chief of Staff</div>
+          <div class="tl-period">Mar 2026 to Present</div>
+          <div class="tl-loc">📍 Bengaluru, India</div>
+          <p class="tl-summary">Primary operational partner to the founders, defining strategic priorities, building decision infrastructure, and ensuring every function moves with velocity and alignment.</p>
+          <div class="tl-bullets">
+            <div class="tl-bullet">Translate business objectives into measurable KPIs and cross-functional execution roadmaps.</div>
+            <div class="tl-bullet">Built and maintain real-time founder dashboards enabling data-backed decisions across growth, partnerships, and operations.</div>
+            <div class="tl-bullet">Own the full revenue pipeline from outreach to deal close. Zero revenue opportunities missed.</div>
+            <div class="tl-bullet">Identify and implement automation opportunities, reducing operational bottlenecks and founder escalations.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Melody Mocktail LEFT -->
+      <div class="tl-item tl-left reveal">
+        <div class="tl-content">
+          <div class="tl-company">Melody Mocktail</div>
+          <div class="tl-role">Program Coordinator</div>
+          <div class="tl-period">Mar 2025 to Mar 2026</div>
+          <div class="tl-loc">🌐 Tampa, USA · Remote</div>
+          <p class="tl-summary">Managed backend execution across distributed teams in a fully remote setup, delivering operational infrastructure and client coordination with zero in-person oversight.</p>
+          <div class="tl-bullets">
+            <div class="tl-bullet">Built live operational tracking systems and performance dashboards used by leadership for real-time course correction.</div>
+            <div class="tl-bullet">Streamlined internal workflows and communication processes, improving execution speed and accountability.</div>
+            <div class="tl-bullet">Supported client onboarding and customer journey coordination across multiple concurrent priorities.</div>
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <!-- 3: Nyeras RIGHT -->
+      <div class="tl-item tl-right reveal">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-company">Nyeras Edu-Tech &amp; Innovations</div>
+          <div class="tl-role">Founder's Office, Ops &amp; Project Management</div>
+          <div class="tl-period">Aug 2023 to Mar 2025</div>
+          <div class="tl-loc">📍 Bengaluru, India</div>
+          <p class="tl-summary">Ran day-to-day operations for the founder: HR, finance tracking, vendor management, and strategic execution · while driving a 50% increase in enrollments.</p>
+          <div class="tl-bullets">
+            <div class="tl-bullet">Built SOPs and execution frameworks from scratch, standardizing internal processes across teams.</div>
+            <div class="tl-bullet">Maintained real-time operational dashboards with full leadership visibility across priorities and timelines.</div>
+            <div class="tl-bullet">Managed confidential initiatives, vendor relationships, and hiring workflows supporting rapid scale.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: Rentify LEFT -->
+      <div class="tl-item tl-left reveal">
+        <div class="tl-content">
+          <div class="tl-company">Rentify</div>
+          <div style="margin-bottom:.5rem"><span class="tl-badge exit">⬡ Exited</span></div>
+          <div class="tl-role">Co-Founder</div>
+          <div class="tl-period">2021 to 2023</div>
+          <div class="tl-loc">📍 Bengaluru, India</div>
+          <p class="tl-summary">Co-founded a peer-to-peer recommerce marketplace for short-term rentals, promoting the circular economy by connecting rent givers and rent takers across unused equipment categories.</p>
+          <div class="tl-bullets">
+            <div class="tl-bullet">Grew user base by 40% in year one through community building and rapid product iteration.</div>
+            <div class="tl-bullet">Owned supply-side operations end to end: inventory, vendor coordination, customer experience.</div>
+            <div class="tl-bullet">Successfully launched October 2022 and operated through to a clean exit in 2023.</div>
+          </div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK / BENTO ───────────────────────────────────── -->
+<section id="work" class="sec sec-alt">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2 class="sh">What I've built.</h2>
+      <p class="sd">Operational systems, execution infrastructure, and growth frameworks, each designed to scale with the founder's ambition.</p>
+    </div>
+    <div class="bento">
+      <!-- Card 1: Collectedge (large) -->
+      <div class="bento-card bc1 bc-large reveal">
+        <div class="bc-tag">⚡ Chief of Staff · 2026</div>
+        <div class="bc-title">Revenue Pipeline &amp; Operational Infrastructure</div>
+        <p class="bc-desc">At Collectedge, built the founder's decision layer from scratch: real-time dashboards, KPI frameworks, and a CRM-tracked revenue pipeline that ensures zero deal leakage from outreach to close.</p>
+        <div class="bc-metrics">
+          <span class="metric-pill">🎯 OKR Architecture</span>
+          <span class="metric-pill">📊 Founder Dashboards</span>
+          <span class="metric-pill">💰 Revenue Pipeline</span>
+          <span class="metric-pill">⚙️ Process Automation</span>
+        </div>
+      </div>
+      <!-- Card 2: Melody Mocktail (small) -->
+      <div class="bento-card bc2 reveal" data-d="2">
+        <div class="bc-tag">🌐 Remote Ops · 2025</div>
+        <div class="bc-title">Distributed Team Operations</div>
+        <p class="bc-desc">Built live tracking systems and workflows for a fully remote team in Tampa. Zero in-person oversight, full cross-team accountability.</p>
+        <div class="bc-metrics">
+          <span class="metric-pill">📋 Live Dashboards</span>
+          <span class="metric-pill">🔄 Workflow Systems</span>
+        </div>
+      </div>
+      <!-- Card 3: Nyeras (small) -->
+      <div class="bento-card bc3 reveal">
+        <div class="bc-tag">📚 Edu-Tech · 2023 to 25</div>
+        <div class="bc-title">SOPs &amp; Enrollment Growth</div>
+        <p class="bc-desc">Standardized internal operations at Nyeras with SOPs from scratch, driving a 50% increase in enrollments while managing vendor, HR, and finance functions.</p>
+        <div class="bc-metrics">
+          <span class="metric-pill">📈 50% Enrollment Lift</span>
+          <span class="metric-pill">📝 SOP Design</span>
+        </div>
+      </div>
+      <!-- Card 4: Rentify (large) -->
+      <div class="bento-card bc4 bc-large reveal" data-d="2">
+        <div class="bc-tag">🚀 Co-Founded · 2021 to 2023</div>
+        <div class="bc-title">Rentify, Peer-to-Peer Recommerce Marketplace</div>
+        <p class="bc-desc">Co-founded a circular economy platform connecting rent givers and rent takers across unused equipment categories. Built supply-side operations, vendor relationships, and customer experience from zero · growing user base 40% in year one before a clean exit.</p>
+        <div class="bc-metrics">
+          <span class="metric-pill">📈 40% Y1 User Growth</span>
+          <span class="metric-pill">🏪 Marketplace Built</span>
+          <span class="metric-pill">✅ Exited 2023</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS ────────────────────────────────────────── -->
+<section id="skills" class="sec">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="eyebrow">Expertise</div>
+      <h2 class="sh">The operating system.</h2>
+      <p class="sd">Eight interlocking capability domains, each battle-tested across fast-scaling startups.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="sc-icon">🧠</div>
+        <div class="sc-cat">Strategy</div>
+        <div class="sc-items">
+          <div class="sc-item">OKR &amp; KPI Architecture</div>
+          <div class="sc-item">Strategic Planning</div>
+          <div class="sc-item">Priority Frameworks</div>
+          <div class="sc-item">Board-Level Reporting</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="1">
+        <div class="sc-icon">⚙️</div>
+        <div class="sc-cat">Operations</div>
+        <div class="sc-items">
+          <div class="sc-item">SOP Design &amp; Documentation</div>
+          <div class="sc-item">Process Optimization</div>
+          <div class="sc-item">Vendor &amp; HR Coordination</div>
+          <div class="sc-item">Operational Dashboards</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="2">
+        <div class="sc-icon">🎯</div>
+        <div class="sc-cat">GTM</div>
+        <div class="sc-items">
+          <div class="sc-item">Revenue Pipeline Management</div>
+          <div class="sc-item">CRM Tracking &amp; Workflows</div>
+          <div class="sc-item">Partner Outreach Systems</div>
+          <div class="sc-item">Deal Progression Tracking</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="3">
+        <div class="sc-icon">📈</div>
+        <div class="sc-cat">Growth</div>
+        <div class="sc-items">
+          <div class="sc-item">User Acquisition Systems</div>
+          <div class="sc-item">Enrollment Optimization</div>
+          <div class="sc-item">Community Building</div>
+          <div class="sc-item">Market Expansion Strategy</div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="sc-icon">🤝</div>
+        <div class="sc-cat">Founder Support</div>
+        <div class="sc-items">
+          <div class="sc-item">Executive Scheduling &amp; Comms</div>
+          <div class="sc-item">Decision Infrastructure</div>
+          <div class="sc-item">Confidential Stakeholder Mgmt</div>
+          <div class="sc-item">Leadership Alignment</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="1">
+        <div class="sc-icon">📋</div>
+        <div class="sc-cat">Program Management</div>
+        <div class="sc-items">
+          <div class="sc-item">Cross-Functional Coordination</div>
+          <div class="sc-item">Delivery Tracking Systems</div>
+          <div class="sc-item">Client Onboarding Flows</div>
+          <div class="sc-item">Action Item Follow-Through</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="2">
+        <div class="sc-icon">🌐</div>
+        <div class="sc-cat">Community Building</div>
+        <div class="sc-items">
+          <div class="sc-item">Alumni Network Development</div>
+          <div class="sc-item">Student &amp; User Communities</div>
+          <div class="sc-item">External Relations</div>
+          <div class="sc-item">Event Coordination</div>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-d="3">
+        <div class="sc-icon">🤖</div>
+        <div class="sc-cat">AI Workflows</div>
+        <div class="sc-items">
+          <div class="sc-item">AI Tool Integration</div>
+          <div class="sc-item">Automation Architecture</div>
+          <div class="sc-item">Google Workspace Automation</div>
+          <div class="sc-item">CRM + AI Pipeline Systems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS ───────────────────────────────────── -->
+<div class="achievements">
+  <div class="ach-in">
+    <div style="text-align:center;margin-bottom:3.5rem">
+      <div class="eyebrow" style="justify-content:center">Impact</div>
+      <h2 class="sh">Numbers that matter.</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card reveal">
+        <div class="ach-num"><span class="counter" data-target="2" data-suffix="+">0+</span></div>
+        <div class="ach-label">Years in Founder's Office</div>
+        <div class="ach-sub">Across 3 high-velocity startups</div>
+      </div>
+      <div class="ach-card reveal" data-d="1">
+        <div class="ach-num"><span class="counter" data-target="40" data-suffix="%">0%</span></div>
+        <div class="ach-label">User Base Growth</div>
+        <div class="ach-sub">Rentify, Year One</div>
+      </div>
+      <div class="ach-card reveal" data-d="2">
+        <div class="ach-num"><span class="counter" data-target="50" data-suffix="%">0%</span></div>
+        <div class="ach-label">Enrollment Increase</div>
+        <div class="ach-sub">Nyeras Edu-Tech</div>
+      </div>
+      <div class="ach-card reveal" data-d="3">
+        <div class="ach-num"><span class="counter" data-target="3" data-suffix="">0</span></div>
+        <div class="ach-label">Published Works</div>
+        <div class="ach-sub">Author &amp; writer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER OUTCOMES ──────────────────────────────── -->
+<section class="sec">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="eyebrow">What Founders Experience</div>
+      <h2 class="sh">The three shifts that matter.</h2>
+      <p class="sd">When the operational layer is handled, founders stop fighting fires and start building the future.</p>
+    </div>
+    <div class="outcomes-grid">
+      <div class="oc-card reveal">
+        <div class="oc-icon">💰</div>
+        <div class="oc-title">Zero Revenue Leakage</div>
+        <p class="oc-desc">Every deal tracked from first outreach to close. CRM workflows, follow-up cadences, and pipeline visibility mean no opportunity disappears between the cracks.</p>
+      </div>
+      <div class="oc-card reveal" data-d="2">
+        <div class="oc-icon">⏱️</div>
+        <div class="oc-title">Founder Time Reclaimed</div>
+        <p class="oc-desc">By owning the operational layer completely: scheduling, stakeholder comms, cross-team alignment · I free up 10+ hours a week for founders to focus purely on vision and growth.</p>
+      </div>
+      <div class="oc-card reveal" data-d="4">
+        <div class="oc-icon">⚡</div>
+        <div class="oc-title">Decision Velocity</div>
+        <p class="oc-desc">Real-time dashboards and reporting that put the right metrics in front of leadership at the right moment, turning data into fast, confident decisions instead of slow deliberation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING ────────────────────────────────────────── -->
+<section id="writing" class="sec sec-alt">
+  <div class="sec-in">
+    <div class="reveal">
+      <div class="eyebrow">Beyond Operations</div>
+      <h2 class="sh">Published writing.</h2>
+      <p class="sd">Three published works · a different kind of systems thinking, applied to language and the depth of human experience.</p>
+    </div>
+    <div class="writing-grid">
+      <div class="wr-card reveal">
+        <div class="wr-num">Publication · I</div>
+        <div class="wr-title">The Girl Who Said Let's Walk But Walked Alone.</div>
+        <span class="wr-pill">Published Work</span>
+      </div>
+      <div class="wr-card reveal" data-d="2">
+        <div class="wr-num">Publication · II</div>
+        <div class="wr-title">Last Confession</div>
+        <span class="wr-pill">Published Work</span>
+      </div>
+      <div class="wr-card reveal" data-d="4">
+        <div class="wr-num">Publication · III</div>
+        <div class="wr-title">EIHS <span class="wr-sub">Even It's Heavy He Smiles</span></div>
+        <span class="wr-pill">Published Work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-in reveal">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:1.5rem">Get in Touch</div>
+    <h2 class="sh" style="font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1.25rem">Let's Build Something<br>Exceptional.</h2>
+    <p class="sd" style="max-width:480px;margin:0 auto 2.5rem;text-align:center">
+      If you're a founder who needs an operational partner who runs the engine so you can build the vision. Let's talk.
+    </p>
+    <a href="mailto:reachingoutvijay@gmail.com" class="contact-cta-link">
+      reachingoutvijay@gmail.com →
+    </a>
+    <div class="contact-row">
+      <a href="tel:+919866778103">+91 98667 78103</a>
+      <a href="https://www.linkedin.com/in/vijay-sathyaprakash-057533248" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a>Bengaluru, India</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="foot-in">
+    <p>© 2025 Vijay Satya Prakash · Chief of Staff · Founder's Office · Bengaluru</p>
+    <div class="foot-links">
+      <a href="mailto:reachingoutvijay@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/vijay-sathyaprakash-057533248" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── LOADER ────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('exit');
+    setTimeout(() => {
+      loader.style.display = 'none';
+      startHero();
+    }, 750);
+  }, 1650);
+});
+
+/* ── HERO ANIMATION SEQUENCE ───────────────────────── */
+function startHero() {
+  const words = document.querySelectorAll('.hero-name .word');
+  words.forEach((w, i) => setTimeout(() => w.classList.add('in'), i * 180 + 80));
+  const heroTag = document.querySelector('.hero-tag');
+  const heroRole = document.querySelector('.hero-role-wrap');
+  const heroDesc = document.querySelector('.hero-desc');
+  const heroCtas = document.querySelector('.hero-ctas');
+  const heroVis = document.getElementById('heroVis');
+  setTimeout(() => heroTag.classList.add('in'), 50);
+  setTimeout(() => heroRole.classList.add('in'), 700);
+  setTimeout(() => heroDesc.classList.add('in'), 850);
+  setTimeout(() => heroCtas.classList.add('in'), 1000);
+  setTimeout(() => { heroVis.classList.add('in'); }, 1100);
+  // Animate hero card bars
+  setTimeout(() => {
+    document.getElementById('bar1').classList.add('loaded');
+    document.getElementById('bar2').classList.add('loaded2');
+  }, 2400);
+  // Start role rotation
+  setTimeout(() => startRotation(), 2000);
+}
+
+/* ── TEXT ROTATION ──────────────────────────────────── */
+const roles = ['Chief of Staff', 'Founder\'s Office Executive', 'Operations Strategist', 'AI-Growth Operator', 'Startup Operator'];
+let ri = 0;
+function startRotation() {
+  setInterval(() => {
+    const el = document.getElementById('role-text');
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    setTimeout(() => {
+      ri = (ri + 1) % roles.length;
+      el.textContent = roles[ri];
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 420);
+  }, 3200);
+}
+
+/* ── CURSOR ─────────────────────────────────────────── */
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+let rx = mx, ry = my;
+let rafId;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+document.addEventListener('mousedown', () => { dot.classList.add('click'); ring.classList.add('click'); });
+document.addEventListener('mouseup', () => { dot.classList.remove('click'); ring.classList.remove('click'); });
+
+function trackCursor() {
+  rx += (mx - rx) * 0.11;
+  ry += (my - ry) * 0.11;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  rafId = requestAnimationFrame(trackCursor);
+}
+trackCursor();
+
+document.querySelectorAll('a, button, .bento-card, .skill-card, .oc-card, .wr-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.classList.add('hover'); dot.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { ring.classList.remove('hover'); dot.classList.remove('hover'); });
+});
+
+/* ── SCROLL PROGRESS & NAV ──────────────────────────── */
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── SCROLL REVEALS ─────────────────────────────────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ── COUNTERS ───────────────────────────────────────── */
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const dur = 2000;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(ease * target);
+    el.textContent = val + suffix;
+    if (t < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(step);
+}
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCounter(e.target); cio.unobserve(e.target); }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => cio.observe(el));
+
+/* ── MAGNETIC BUTTONS ───────────────────────────────── */
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.3;
+    const y = (e.clientY - r.top - r.height / 2) * 0.3;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+    btn.style.transition = 'transform 0.1s ease';
+  });
+  btn.addEventListener('mouseleave', () => {
+
+    btn.style.transition = 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+  });
+});
+
+/* ── MOBILE MENU ────────────────────────────────────── */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mob-menu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+}));
+</script>
+</body>
+</html>
